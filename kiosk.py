@@ -12,7 +12,19 @@ cart = []  # 주문 내역을 담을 리스트
 
 print("=== 카페 키오스크 ===")
 
-# TODO 1. for문으로 menus를 돌면서 메뉴판을 출력하세요.
+# TODO 1. 
+
+menus = [
+    {"id": 1, "name": "아메리카노", "price": 3000},
+    {"id": 2, "name": "라떼", "price": 4500},
+    {"id": 3, "name": "쿠키", "price": 2500},
+    {"id": 4, "name": "케이크", "price": 6500},
+]
+
+
+for a in menus:
+    print(f"{a["id"]}. {a["name"]} - {a["price"]}원")
+
 
 print("0. 결제하기")
 
