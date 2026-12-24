@@ -79,7 +79,7 @@ while True:
                    "count": number})
 
     
-print(cart)
+#print(cart)
 
 print("=== 영수증 ===")
 
@@ -91,7 +91,7 @@ if cart == None:
 
 else : 
     for i in cart:
-        print(f"{i["name"]} X {i["count"]} = {i["price"] * i["count"]} 원")
+        print(f"{i["name"]} X {i["count"]} = {i["price"] * i["count"]}원")
 
     #print(f"{selected["name"]} X {count} = {selected["price"] * count} 원") 
 
@@ -109,3 +109,9 @@ print(f"합계: {total_menu_amount}원")
 
 
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
+
+t = total_menu_amount
+
+if t >= 10000:
+    print(f"할인: -{t * 1//10}원")
+    print(f"결제 금액: {t - (t * 1//10)}원")
