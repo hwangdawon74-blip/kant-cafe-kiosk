@@ -40,7 +40,8 @@ while True:
     selected = None
     for menu in menus :
         if menu["id"] == choice:
-            selected = menu
+            selected = menu["id"]
+
 
 
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
@@ -55,9 +56,9 @@ while True:
     #         메뉴 번호 입력으로 돌아가세요.
 
     
-    count = int(input("수량: "))
+    number = int(input("수량: "))
 
-    if count < 1:
+    if number < 1:
         print("수량은 1개 이상이어야 합니다.")
         continue
              
@@ -66,37 +67,44 @@ while True:
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
 
-    carts = []
-    cart.append({"name":selected["name"], "price":selected["price"], "count": count})
-    #cart.append({menus[selected -1]['name']}, {menus[selected -1]['price']}, {"count": count})
+   
+    #cart.append({"name" : selected["name"],
+    #            "price" : selected["price"], 
+    #            "count" :  count})
+    
+    #error ) cart.append({menus[selected -1]['name']},menus[selected -1]['price'], {"count": count})
+
+    cart.append({"name" : menus[selected -1]['name'],
+                 "price" : menus[selected -1]['price'],
+                   "count": number})
 
     
-print(carts)
+print(cart)
 
 print("=== 영수증 ===")
 
 # TODO 7. cart가 비어 있으면 "주문 내역이 없습니다."를 출력하세요.
 #         비어 있지 않으면 for문으로 영수증을 출력하면서 합계를 계산하세요.
 
-if carts == None:
+if cart == None:
     print("주문 내역이 없습니다.")
 
 else : 
-    for cart in carts:
-        print(f"{cart["name"]} X {count} = {cart["price"] * count} 원")
+    for i in cart:
+        print(f"{i["name"]} X {i["count"]} = {i["price"] * i["count"]} 원")
 
     #print(f"{selected["name"]} X {count} = {selected["price"] * count} 원") 
 
 #for a in menus:
     #print(f"{a["id"]}. {a["name"]} - {a["price"]}원")
 
-
 total_menu_amount = 0
-for selected["price"] in cart:
-    subtotal = selected["price"] * count
+for i in cart:
+    subtotal = i["price"] * i["count"]
     total_menu_amount += subtotal
 
-print(f"'합계:'{total_menu_amount}원")
+print(f"합계: {total_menu_amount}원")
+
        
 
 
